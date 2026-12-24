@@ -1,0 +1,39 @@
+% Estilo compartido por instructivo.tex (español) y manual.tex (inglés).
+\newcommand{\version}{1.0.7}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage{microtype}
+\usepackage[margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,array,booktabs,tabularx,enumitem,titlesec,fancyhdr,needspace,float,pifont}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{tinta}{HTML}{13241C}
+\definecolor{verde}{HTML}{0B6B3C}
+\definecolor{ambar}{HTML}{FFC247}
+\definecolor{menta}{HTML}{E6F5EB}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=3pt,leftmargin=*}
+\setlist[enumerate]{label=\textcolor{verde}{\bfseries\arabic*.}}
+\titleformat{\section}{\Large\bfseries\color{verde}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\Titulo}\rhead{\small\Version~\version}\cfoot{\small\thepage}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\boton}[1]{\textbf{#1}}
+\newcommand{\ruta}[1]{\textbf{#1}}
+\newcommand{\y}{~{\small\textcolor{verde}{\ding{228}}}~}
+\newcommand{\tecla}[1]{\tcbox[on line,size=fbox,arc=2pt,boxrule=.5pt,colback=white,colframe=tinta!55,boxsep=1pt,left=2.5pt,right=2.5pt,top=1pt,bottom=1pt]{\footnotesize\bfseries #1}}
+\newcommand{\si}{\textcolor{verde}{\ding{51}}}
+\newcommand{\no}{\textcolor{tinta!45}{--}}
+\newtcolorbox{nota}{colback=menta,colframe=menta,arc=4pt,boxrule=0pt,before upper={\textbf{\textcolor{verde}{\Consejo}}\ }}
+\newtcolorbox{ojo}{colback=ambar!28,colframe=ambar!28,arc=4pt,boxrule=0pt,before upper={\textbf{\Importante}\ }}
+\newcommand{\pantalla}[3][.8\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{#2}\par\smallskip{\small #3}\end{figure}}
+
+% Una sección no empieza al final de la página, lejos de su captura.
+\newcommand{\sectionbreak}{\needspace{10cm}}
+\newcommand{\subsectionbreak}{\needspace{4cm}}

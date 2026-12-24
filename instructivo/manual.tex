@@ -1,0 +1,401 @@
+% OpenPOS user guide in English. Compile twice: pdflatex manual.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[english]{babel}
+\newcommand{\Titulo}{OpenPOS User Guide}
+\newcommand{\Version}{Version}
+\newcommand{\Consejo}{Tip.}
+\newcommand{\Importante}{Important.}
+\input{estilo}
+\hypersetup{pdftitle={\Titulo\ \version},pdfauthor={OpenPOS},pdflang={en-US}}
+\graphicspath{{img/en/}{img/}}
+
+\begin{document}
+\begin{titlepage}
+\pagecolor{ambar}
+\vspace*{1.2cm}
+\includegraphics[width=2.4cm]{icono}\par\vspace{1.2cm}
+{\fontsize{44}{48}\selectfont\bfseries OpenPOS\\User Guide\par}\vspace{.6cm}
+{\Large Free point of sale for shops and restaurants\par}\vspace{.3cm}
+{\large Version \version{} for Windows and Linux\par}
+\vfill
+\includegraphics[width=\linewidth]{ventas}
+\vfill
+{\small The businesses, people and sales in the pictures are examples.\par}
+\end{titlepage}
+\nopagecolor
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{Get started in five steps}
+Everything is in the top bar: click a section to open it.
+\pantalla[\linewidth]{barra}{The sections of a shop, as the administrator sees them.}
+\begin{enumerate}
+\item Install OpenPOS and create your administrator user (sections \ref{instalar} and \ref{primer}).
+\item Enter your store details and choose the printer (section \ref{configurar}).
+\item Add your products (section \ref{productos}).
+\item Open the register by counting the money you have for change (section \ref{caja}).
+\item Sell and, at the end of the shift, do the cash count (sections \ref{vender} and \ref{corte}).
+\end{enumerate}
+
+\section{Install OpenPOS}\label{instalar}
+\subsection{What computer you need}
+\begin{itemize}
+\item \textbf{Windows:} 64-bit Windows 10 or 11.
+\item \textbf{Linux:} a 64-bit distribution from 2024 or later, such as Ubuntu 24.04 or Fedora 40.
+\end{itemize}
+The barcode scanner, receipt printer and cash drawer are optional.
+
+\pantalla[.72\linewidth]{descargas}{Download page: choose the file for your system.}
+\subsection{On Windows}
+\begin{enumerate}
+\item Go to \url{https://github.com/Josyrus/OpenPOS/releases/latest}\newline and download \texttt{OpenPOS-setup.exe}.
+\item Open it and follow the steps. It does not ask for administrator permission. The installer is in Spanish.
+\item Open OpenPOS from the Start menu.
+\end{enumerate}
+
+\subsection{On Linux}
+\begin{enumerate}
+\item From the same page, download \texttt{OpenPOS-\version-x86\_64.AppImage}.
+\item Right-click it, open \ruta{Properties} and allow it to run as a program. In a terminal, the command is \texttt{chmod +x} followed by the file name.
+\item Double-click to open it.
+\end{enumerate}
+
+\subsection{Switch OpenPOS to English}
+OpenPOS starts in Spanish. After you create your user (section \ref{primer}), open \ruta{Configuración\y Idioma}, choose \textbf{English}, and close and reopen OpenPOS.
+
+\begin{nota}
+In \ruta{Settings\y System} you can make OpenPOS open when the computer starts, and create its shortcut.
+\end{nota}
+
+\section{First start}\label{primer}
+The first time, you see the welcome screen. Enter your user name, your full name and a password of at least 4 characters, and press \boton{Create and sign in} (\emph{Crear y entrar} in Spanish). That user is the administrator.
+\pantalla[.42\linewidth]{inicio}{Welcome screen, in English. The first time it appears in Spanish, with the fields in the same order.}
+
+\begin{ojo}
+There is no factory password. Keep the administrator's password safe: only another administrator can reset it, in \ruta{Users}.
+\end{ojo}
+
+The top bar shows the sections your role can use. To switch to another person, press your name in the right corner.
+
+\section{Set up your store}\label{configurar}
+Go to \ruta{Settings}. Changes are saved automatically.
+\pantalla{tienda}{Settings, in the Store and ticket part.}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.1cm}X@{}}
+\toprule
+Section & What you set up \\ \midrule
+Store and ticket & Name, contact, receipt footer, logo, light or dark theme, business type (store or restaurant), blind cash count and which sections are shown. \\
+Printer & Receipt printer, paper width (58 or 80~mm) and cash drawer. \\
+Payments & CLABE (Mexican bank account number), holder, bank and CoDi QR code for transfers. \\
+Return policy & Days to accept returns without a defect, and Telegram alerts. \\
+Language & Spanish, English, Portuguese, French or Chinese. Applied when you reopen OpenPOS. \\
+Telegram & Alerts on the administrator's phone. \\
+Phone scanner & QR code to connect the Android app. \\
+System & Automatic start and shortcuts. \\
+Refresh & Find and install a new version. \\ \bottomrule
+\end{tabularx}
+
+\subsection{Printer and cash drawer}
+\pantalla{impresora}{Printer settings.}
+\begin{enumerate}
+\item In \ruta{Settings\y Printer}, choose the printer and the paper width. With a printer chosen, receipts print directly; if you leave \textbf{Ask every time}, you see a preview first.
+\item If your drawer is plugged into the thermal printer, check \textbf{Open the cash drawer on cash payments} and press \boton{Test drawer}.
+\end{enumerate}
+\begin{ojo}
+Do not turn on the drawer with an inkjet or laser printer: it would print pages of meaningless characters.
+\end{ojo}
+
+\subsection{Telegram alerts}
+\pantalla{telegram}{Telegram settings.}
+\begin{enumerate}
+\item In Telegram, open \textbf{@BotFather}, send \texttt{/newbot} and follow its steps. It gives you a \emph{token}.
+\item Open the chat with your new bot and send it any message.
+\item In your browser open \texttt{https://api.telegram.org/bot\textit{TOKEN}/getUpdates}, with your token instead of \textit{TOKEN}. The number after \texttt{"chat":\{"id":} is your \emph{Chat ID}.
+\item In \ruta{Settings\y Telegram}, enter the token and the Chat ID, check \textbf{Enable Telegram notifications} and press \boton{Send test message}.
+\end{enumerate}
+Do not share the token: whoever has it can use your bot. It is stored in each computer's keyring, so you must enter it on every register.
+
+\section{Products}\label{productos}
+\pantalla{productos}{Products section: the form on the left and your catalog on the right.}
+
+\subsection{Add a product}
+\begin{enumerate}
+\item In \ruta{Products}, scan or type the barcode. If you leave it empty, OpenPOS creates one.
+\item Enter the title and choose the category. Press \boton{+} to create a new one.
+\item Enter the sale price. If you sell it by weight, check \textbf{Sold by grams (weight)} and enter the price per kilo.
+\item To keep track of stock, check \textbf{Track stock} and enter how many you have. With a minimum stock, OpenPOS warns you when there is little left.
+\item Press \boton{Create product}.
+\end{enumerate}
+To change a product, select it in the table, edit it and press \boton{Save changes}. If you no longer sell it, use \boton{Disable}: it disappears from sales but keeps its history.
+
+\subsection{More options}
+\begin{itemize}
+\item \textbf{Bundle product:} made of other products, such as a gift pack. Selling it takes each one out of stock.
+\item \textbf{Has warranty:} extends the period for returning it because of a defect. The minimum is 90 days.
+\item \textbf{Add custom field:} details of your own trade, such as expiry date, size or supplier.
+\item \textbf{Print labels:} check the products in the table and choose roll or sheet, size and details.
+\end{itemize}
+
+\subsection{Import your catalog from Excel}
+\begin{enumerate}
+\item In Excel, save your list as a \textbf{CSV} file.
+\item Press \boton{Import from Excel (CSV)} and choose the file.
+\item Above each column, choose which detail it holds. You need at least the title or the barcode.
+\item Check the values in red, which will be imported empty, and press \boton{Import}.
+\end{enumerate}
+If a barcode already exists, the product is updated; if not, it is created.
+
+\section{Open the register}\label{caja}
+You must open the register before charging. Go to \ruta{Cash count}, press \boton{Open register} and enter the money you have for change.
+\pantalla[.5\linewidth]{abrir}{When you open the register, you count the money in it.}
+If you forget, OpenPOS asks for it when you charge the first sale.
+
+During the day use \boton{Record cash in} when you add money that does not come from a sale, and \boton{Record cash out} when you take money out, for example to pay a supplier. That way the cash count matches.
+
+\section{Sell}\label{vender}
+\pantalla{ventas}{Sales section: products on the left and ticket on the right.}
+\begin{enumerate}
+\item Add the products: scan them, click them in the grid, or search by name and press \tecla{Enter}. If sold by weight, enter the weight or the amount.
+\item Check the ticket. You can change the quantity (\tecla{F4}), remove a line (\tecla{Del}) or give a discount (\tecla{F6}).
+\item If the customer is registered, choose them with \tecla{F7} and their discount is applied.
+\item Press \boton{Charge} or \tecla{F12} and choose the payment method.
+\item For cash, enter how much the customer hands over and OpenPOS works out the change.
+\end{enumerate}
+\begin{nota}
+To add several pieces at once, type \texttt{3*} and scan the product. Or click it while holding \tecla{Shift}: OpenPOS asks for the quantity before adding it.
+\end{nota}
+
+\subsection{Payment methods}
+\pantalla[.36\linewidth]{cobrar}{Payment window, with the mixed payment open.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}p{1.9cm}X@{}}
+\toprule
+Method & Key & What to do \\ \midrule
+Cash & \tecla{E} \tecla{Enter} & Enter how much the customer hands over. \\
+Card & \tecla{T} & Charge it on your card terminal. OpenPOS only records the payment. \\
+Transfer / QR & \tecla{Q} & Shows your CLABE and your CoDi QR code. Confirm in your bank that it arrived. \\
+Vouchers & \tecla{V} & Enter how much they add up to. Vouchers give no change. \\
+Mixed & \tecla{M} & Check each method and its amount. The rest is cash. \\ \bottomrule
+\end{tabularx}
+
+\subsection{Orders and quotes}
+\pantalla{pedidos}{Orders section: the list above and what the customer ordered below.}
+Add the products, press \boton{Create order} or \tecla{F8} and choose the customer. There you can add something that is not in your catalog, such as a three-tier cake. If you leave a price to be agreed, it prints as a quote.
+
+To charge it later, find it in \ruta{Orders} and press \boton{Charge in Sales}. If it had prices to be agreed, double-click to enter them first.
+
+\section{Returns}
+\pantalla{devoluciones}{Returns section: record it on the left; the history is on the right.}
+\begin{enumerate}
+\item In \ruta{Returns}, enter the sale number on the receipt and press \tecla{Enter}. If the customer does not have it, look it up with \boton{Sales\ldots}
+\item Check or scan what is being returned and enter the quantity.
+\item Choose the return type, whether the product goes back to stock or is shrinkage, how it is refunded and the reason.
+\item Register the return with its button or \tecla{Ctrl}+\tecla{Enter}, and give the refund shown on screen.
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Product defect:} up to 60 calendar days after the sale, or the days of its warranty.
+\item \textbf{Store policy:} the days you set in \ruta{Settings}. With 0, only defects are accepted.
+\end{itemize}
+OpenPOS bases these periods on Mexican law. If you are in another country, check your own rules.
+
+If the product was part of a promotion such as 2-for-1, the whole promotion is returned. This section does not appear in restaurant mode.
+
+\section{Cash count}\label{corte}
+\pantalla{corte}{Cash count section, with the expected cash and the history.}
+\begin{enumerate}
+\item Count the money in the register and enter it in \textbf{Cash counted in drawer}.
+\item Check the \textbf{Difference}: negative means money is missing; positive means there is extra.
+\item Compare card and transfer with your terminal and your bank. That money is not in the register.
+\item Add a note if you need to. Then press \boton{Close out and send to the administrator}.
+\end{enumerate}
+{\centering \textbf{Expected cash = opening float + cash sales + cash in $-$ cash out}\par}
+\begin{ojo}
+After the cash count the register is closed. To sell again you must open it and count the money.
+\end{ojo}
+With \textbf{Blind cash count}, the cashier enters what they counted without seeing how much there should be. Turn it on in \ruta{Settings\y Store and ticket}.
+
+\section{Customers}
+Save their name, phone, email, tax ID and a fixed discount that is applied when you choose them in Sales.
+\pantalla{clientes}{Customers section.}
+
+\section{Promotions and vouchers}
+\pantalla{promociones}{Promotions section. Vouchers are in the second tab.}
+\begin{itemize}
+\item \textbf{Automatic promotions:} a percentage or a buy-N-pay-M offer (2-for-1, 3-for-2) for a product or a category, with start and end dates. If a product has several offers, the biggest one wins; they do not add up.
+\item \textbf{Grocery vouchers:} they print with a single-use code and are scanned in Sales as if they were a product.
+\end{itemize}
+
+\section{Users and permissions}
+In \ruta{Users}, enter the user name, full name, password and role, and press \boton{Create user}. Everyone should sign in with their own: that way you know who made each sale and each cash count.
+\pantalla{usuarios}{Users section.}
+
+These are the initial permissions in a shop. The administrator can change them with \boton{Roles\ldots} A closed lock means that action asks for authorization.
+\pantalla[.55\linewidth]{roles}{Permissions of the Vendedor (cashier) role.}
+
+Role names are saved in Spanish and you can rename them there: \emph{Vendedor} is cashier, \emph{Gerente} is manager, \emph{Mesero} is waiter, \emph{Recepcionista} is host and \emph{Cocinero} is cook.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Action} & \textbf{Cashier} & \textbf{Manager} & \textbf{Administrator} \\ \midrule
+Sell, open the register and record cash in & \si & \si & \si \\
+Give discounts or remove products from the ticket & Authorization & \si & \si \\
+Returns, cash out and cash count & Authorization & \si & \si \\
+Authorize other users & \no & \si & \si \\
+Products, customers and promotions & \no & \si & \si \\
+Create cashiers & \no & \si & \si \\
+Create managers, administrators and roles & \no & \no & \si \\
+Logs and store settings & \no & \no & \si \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Authorization} means a manager or administrator must enter their user name and password at that moment. If someone stops working with you, use \boton{Enable/Disable selected}: they can no longer sign in and their history is kept.
+
+\section{Restaurant}
+In \ruta{Settings\y Store and ticket}, choose the \textbf{Restaurant} business type, sign out and sign in again. The \ruta{Tables} section appears, along with the waiter, host and cook roles.
+\pantalla{mesas}{The color and text of each table show its status.}
+
+\subsection{Serve a table}
+\begin{enumerate}
+\item With \boton{Add table}, enter its name and how many seats it has.
+\item Click a free table, choose the waiter and the number of guests, and assign it.
+\item The waiter takes the order in the Android app connected to the computer.
+\item To charge, click the table and press \boton{Charge all}. If they pay separately, check what each person had and press \boton{Charge marked}. The bill goes to Sales.
+\item If a table has no orders and the customers leave, use \boton{Free table}.
+\end{enumerate}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lX@{}}
+\toprule
+Color & Meaning \\ \midrule
+Gray & Free. \\
+Blue & A customer has already ordered and is waiting for a waiter. \\
+Red & Occupied. \\
+Yellow & Asks for service. \\
+Green & Asks for the bill. \\ \bottomrule
+\end{tabularx}
+
+\boton{Join table\ldots} puts the bills of two tables together.
+\begin{figure}[H]\centering
+\begin{minipage}{.5\linewidth}\centering\includegraphics[width=.95\linewidth]{mesa-asignar}\par\smallskip{\small Assigning a free table.}\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering\includegraphics[width=.95\linewidth]{mesa-cuenta}\par\smallskip{\small The bill of a table.}\end{minipage}
+\end{figure}
+
+\needspace{9cm}
+\subsection{Menu with a QR code}
+\begin{minipage}[t]{.64\linewidth}\vspace{0pt}
+\begin{enumerate}
+\item In \ruta{Settings\y Store and ticket}, enter the name and password of the customer wifi. There you also choose the menu design and the games.
+\item In \ruta{Tables}, press \boton{Print table QR codes} and put each sheet on its table.
+\item Customers connect to that wifi, scan the code and see the menu in their browser, with nothing to install. They can order, call the waiter and ask for the bill.
+\item The waiter confirms the order on their phone. Until then it is not charged.
+\end{enumerate}
+The computer must be on, with OpenPOS open and on the same network.
+\end{minipage}\hfill
+\begin{minipage}[t]{.28\linewidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{menu}
+\end{minipage}
+
+\section{Statistics and logs}
+\textbf{Statistics} for a shop shows returns: which products come back most, why, and how much has been refunded. For a restaurant it shows the most used tables, the most ordered dishes and the waiters' ratings.
+\pantalla{estadisticas}{Statistics for a shop.}
+\pantalla{estadisticas-restaurante}{Statistics for a restaurant.}
+\textbf{Logs} keeps everything that happened: sales, cash counts, cash movements, returns, stock entries, deletions and authorizations. Choose the dates at the top and the tab you want to check.
+\pantalla{registros}{Logs section.}
+
+\section{Use your phone}
+The Android app works on Android 7.0 or later. At the time of this version it is not yet published on Google Play or F-Droid. The first time you open it, you choose how to use it:
+\begin{itemize}
+\item \textbf{Only on this phone:} a complete shop without a computer. The data stays on that phone.
+\item \textbf{With the computer:} it scans for the register, adds stock, takes photos and serves tables.
+\end{itemize}
+\begin{center}
+\includegraphics[width=.24\linewidth]{app-ventas}\hspace{.04\linewidth}\includegraphics[width=.24\linewidth]{app-cobrar}\hspace{.04\linewidth}\includegraphics[width=.24\linewidth]{app-corte}
+\end{center}
+\subsection{Connect it to the computer}
+\pantalla{escaner}{The QR code to connect the phone. Yours will be different: do not share it.}
+\begin{enumerate}
+\item Connect the phone and the computer to the same wifi.
+\item On the computer, as administrator, open \ruta{Settings\y Phone scanner} and press \boton{Show QR code}.
+\item In the app, go to \ruta{Settings\y Scan POS QR code}.
+\item Sign in with your OpenPOS user name and password.
+\end{enumerate}
+The phone works while that same person is signed in on the computer.
+
+\section{Several registers}
+Several computers can share products, stock, users and sales through a \textbf{PostgreSQL} central database. This part needs technical knowledge; ask for help if you do not have it.
+\pantalla[.62\linewidth]{central}{The Data on this computer window, with the central database chosen.}
+\begin{enumerate}
+\item On the computer that will be the server, install PostgreSQL and create a user and a database for OpenPOS.
+\item Install OpenPOS there too. On the sign-in screen open \boton{Data on this computer}, choose \textbf{Central database}, enter \texttt{localhost} as the server and press \boton{Prepare server\ldots}
+\item Write down the \textbf{fingerprint} shown and restart PostgreSQL if asked. In the firewall, allow port 5432 only for your local network.
+\item On each register open the same window, enter the server details and press \boton{Test connection}. Confirm only if the fingerprint matches the one you wrote down.
+\item Save and reopen OpenPOS.
+\end{enumerate}
+To take what you already had to the central database, use \boton{Migrate data from this computer} before saving. The central database must be empty.
+
+\textbf{If the network goes down}, each register keeps selling and uploads its sales when the connection returns. Meanwhile you cannot record returns, change products or do the cash count.
+
+\section{Backups and updates}
+\subsection{Back up your data}
+Your data is not in the cloud: if the computer breaks, you can only recover it from a copy. Make one every week:
+\begin{enumerate}
+\item Close OpenPOS.
+\item Copy the whole data folder to a USB drive or another disk:
+\begin{itemize}
+\item Windows: \texttt{\%LOCALAPPDATA\%\textbackslash OpenPOS}. Paste that address into the File Explorer bar.
+\item Linux: \texttt{\char`\~/.local/share/OpenPOS}
+\end{itemize}
+\end{enumerate}
+\begin{ojo}
+Automatic backups are only made when updating, and they stay on the same computer. They do not replace your copy. If you use a central database, back up PostgreSQL on the server too.
+\end{ojo}
+
+\subsection{Update OpenPOS}
+\pantalla{actualizar}{Settings, in the Refresh part.}
+As administrator, charge or empty the open ticket, go to \ruta{Settings\y Refresh} and press \boton{Check for and apply update}. You need internet. OpenPOS backs up your data, downloads the new version and offers to restart.
+
+Updating, reinstalling or uninstalling the program does not delete your data.
+
+\section{Keyboard shortcuts}
+The most used ones are written on the ticket buttons.
+\pantalla[.4\linewidth]{botones}{Each button shows its key.}
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}p{2.8cm}X@{}}
+\toprule
+\textbf{Key} & \textbf{Where} & \textbf{What it does} \\ \midrule
+\tecla{F1} \tecla{F2} \tecla{F3} & Anywhere & Sales, Returns and Cash count. In a restaurant, \tecla{F2} is Cash count. \\
+\tecla{Enter} & Sales & Adds the scanned or searched product \\
+\texttt{3*} and scan & Sales & Adds 3 pieces at once \\
+\tecla{Shift}+click & Sales & Asks for the quantity before adding the product \\
+\tecla{$\uparrow$} \tecla{$\downarrow$} & Sales & Chooses the ticket line \\
+\tecla{F4} & Sales & Changes the quantity \\
+\tecla{Del} & Sales & Removes the chosen line \\
+\tecla{F6} & Sales & Line discount \\
+\tecla{F7} & Sales & Chooses the customer \\
+\tecla{F8} & Sales & Creates an order or quote \\
+\tecla{F12} & Sales & Charges \\
+\tecla{Esc} & Sales & Clears the search \\
+\tecla{Ctrl}+\tecla{Enter} & Returns & Registers the return \\ \bottomrule
+\end{tabularx}
+
+\section{Common problems}
+\pantalla[.42\linewidth]{autorizar}{If this window appears, a manager or administrator must enter their user name and password.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.8cm}X@{}}
+\toprule
+What happens & What to do \\ \midrule
+I cannot sign in & Check the capital letters. Ask an administrator to reset your password or confirm that your user is active. \\
+It asks me to open the register when I charge & This is normal at the start of a shift or after a cash count. Count the money and enter it. \\
+It asks for authorization & Your role needs a manager or administrator to approve that action with their password. \\
+The receipt does not print & Check that the printer is on and chosen in \ruta{Settings\y Printer}. \\
+The drawer does not open & It must be plugged into the thermal printer. Press \boton{Test drawer}. It only opens for cash payments. \\
+The phone does not connect & Use the same wifi on both, sign in on the computer and scan the QR code again. \\
+I cannot do the cash count & If it says there are sales left to upload, wait for the connection to the central database to return. \\
+A section is missing & Your role does not have permission, or the administrator hid it in \ruta{Settings\y Store and ticket}. \\
+Telegram alerts do not arrive & Send your bot a message, check the token and the Chat ID, and press \boton{Send test message}. \\ \bottomrule
+\end{tabularx}
+
+\subsection*{Need more help?}
+Write at \url{https://github.com/Josyrus/OpenPOS/issues}. Give your version, your system and what you were doing. Reports are public: do not include passwords or your customers' data.
+
+\vfill
+{\small OpenPOS is free software under the GPL-3.0 license or later. This guide covers version \version, published in December 2026.}
+\end{document}

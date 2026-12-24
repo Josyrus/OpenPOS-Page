@@ -16,38 +16,42 @@
 <header class="barra"><a class="marca" href="index.html"><img src="img/icono.svg" alt="" width="36" height="36">OpenPOS</a><a class="idioma" href="en/privacidad.html" hreflang="en" lang="en">English</a></header>
 <main class="legal">
 <h1>Política de privacidad</h1>
-<p>Vigente desde el 23 de diciembre de 2026. Aplica al programa de escritorio, a la app de Android (<code>com.josyrus.openpos</code>) y a esta página.</p>
-<p><strong>OpenPOS no envía tus datos a su desarrollador.</strong> No hay cuentas, anuncios ni herramientas de seguimiento.</p>
+<p>Vigente desde el 24 de diciembre de 2026. Aplica al programa de escritorio, a la app de Android (<code>com.josyrus.openpos</code>) y a esta página.</p>
+<p><strong>OpenPOS no envía tus datos a su desarrollador.</strong> No hay cuentas en línea, anuncios ni herramientas de seguimiento, y no vendemos datos.</p>
 
 <h2>Qué se guarda y dónde</h2>
-<p>Los productos, ventas, usuarios, configuración y datos de clientes que captures (nombre, teléfono, correo, RFC) se guardan en tu computadora o teléfono, o en la base central que tú instales. Tú decides qué capturar y eres responsable de los datos de tus clientes.</p>
+<p>Los productos, ventas, usuarios (con su foto, si la agregas), configuración y datos de clientes que captures (nombre, teléfono, correo, RFC) se guardan en tu computadora o teléfono, o en la base central que tú instales. Tú decides qué capturar y eres responsable de los datos de tus clientes.</p>
 
 <h2>Cuándo se conecta a internet o a tu red</h2>
 <ul>
 <li><strong>Tu red local:</strong> el teléfono, la computadora, las cajas y el menú de clientes se comunican entre sí en el wifi del negocio.</li>
-<li><strong>Telegram, si lo activas:</strong> los avisos de cortes y devoluciones se envían al chat que configures, por los servidores de Telegram.</li>
+<li><strong>Telegram, si lo activas:</strong> los avisos de caja, devoluciones, autorizaciones y existencias bajas se envían al chat que configures, por los servidores de Telegram. Pueden incluir importes, productos, motivos y el nombre del empleado. Está apagado hasta que lo configures.</li>
 <li><strong>GitHub:</strong> el programa de escritorio lo consulta cuando buscas una actualización.</li>
 <li><strong>Google, solo en la versión de Google Play:</strong> los servicios de Google Play abren el escáner de códigos y revisan si hay una versión nueva. Google puede recibir datos técnicos de ese uso, según su propia política. La versión de F-Droid no los incluye.</li>
-<li><strong>Respaldo de Android:</strong> si lo tienes activado en el teléfono, Android puede guardar la base de la tienda en tu cuenta de Google. Se controla en los ajustes del teléfono.</li>
+<li><strong>Respaldo de Android:</strong> si lo tienes activado en el teléfono, Android puede guardar los datos de la tienda en tu cuenta de Google. El token de Telegram y las claves para conectarse con la computadora no se incluyen en ese respaldo. Se controla en los ajustes del teléfono.</li>
+<li><strong>Lo que tú compartes:</strong> si envías un ticket o exportas un archivo, lo recibe la app o la carpeta que elijas.</li>
 </ul>
+
+<h2>Cómo se protegen</h2>
+<p>Las contraseñas de los usuarios no se guardan: solo un código derivado de ellas (PBKDF2). El teléfono se conecta con la computadora y con los otros teléfonos del negocio por HTTPS. El menú web para clientes usa HTTP sin cifrar dentro de tu wifi: usa una red con contraseña. Quien tenga acceso a tu teléfono o computadora desbloqueados podría llegar a los datos, así que protégelos con contraseña.</p>
 
 <h2>Permisos de la app</h2>
 <ul>
-<li><strong>Cámara:</strong> escanear códigos y tomar fotos de productos o usuarios.</li>
+<li><strong>Cámara:</strong> escanear códigos y tomar fotos de productos o usuarios. Las imágenes del escáner no se guardan.</li>
 <li><strong>Bluetooth:</strong> imprimir tickets y etiquetas.</li>
 <li><strong>Red y wifi:</strong> conectarse con la computadora y con otros teléfonos del negocio.</li>
 <li><strong>Notificaciones y servicio en segundo plano:</strong> mantener activo el teléfono central del restaurante.</li>
 </ul>
 
-<h2>Cómo borrar los datos</h2>
-<p>Puedes eliminar clientes desde OpenPOS; su nombre permanece en las ventas anteriores. En Android, borrar los datos de la app o desinstalarla elimina la tienda del teléfono. En la computadora, los datos quedan en <code>~/.local/share/OpenPOS</code> (Linux) o <code>%LOCALAPPDATA%\OpenPOS</code> (Windows) hasta que borres esa carpeta.</p>
+<h2>Cuánto se conservan y cómo borrarlos</h2>
+<p>Los datos se conservan hasta que tú los borres. Puedes eliminar clientes desde OpenPOS; su nombre permanece en las ventas anteriores. En Android, borrar los datos de la app o desinstalarla elimina la tienda del teléfono; si usas el respaldo de Android, borra también esa copia en tu cuenta de Google. Los avisos ya enviados se borran en Telegram. En la computadora, los datos quedan en <code>~/.local/share/OpenPOS</code> (Linux) o <code>%LOCALAPPDATA%\OpenPOS</code> (Windows) hasta que borres esa carpeta.</p>
 
 <h2>Esta página</h2>
 <p>No usa cookies. Para mostrar las descargas, tu navegador consulta a GitHub, que recibe tu dirección IP como en cualquier visita. El resultado se guarda 10 minutos en tu navegador.</p>
 <p>Si presionas «Revisar mi equipo», la página lee qué sistema usas, su versión y si es de 32 o 64 bits. Lo hace dentro de tu navegador: no envía ni guarda esos datos.</p>
 
 <h2>Contacto</h2>
-<p>Escribe en <a href="https://github.com/Josyrus/OpenPOS/issues">los reportes del proyecto en GitHub</a>. Son públicos: no incluyas datos personales.</p>
+<p>Escribe en <a href="https://github.com/Josyrus/OpenPOS/issues">los reportes del proyecto en GitHub</a>. Son públicos: no incluyas datos personales. Para una consulta privada, usa el correo de contacto que aparece en la ficha de OpenPOS en Google Play.</p>
 </main>
 </body>
 </html>

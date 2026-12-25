@@ -47,7 +47,7 @@ Everything is in the top bar: click a section to open it.
 \end{itemize}
 The barcode scanner, receipt printer and cash drawer are optional.
 
-\pantalla[.72\linewidth]{descargas}{Download page: choose the file for your system.}
+\pantalla[.72\linewidth]{descargas}{Download page: choose the file for your system. The number changes with each version.}
 \subsection{On Windows}
 \begin{enumerate}
 \item Go to \url{https://github.com/Josyrus/OpenPOS/releases/latest}\newline and download \texttt{OpenPOS-setup.exe}.
@@ -86,21 +86,23 @@ Go to \ruta{Settings}. Changes are saved automatically.
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.1cm}X@{}}
 \toprule
 Section & What you set up \\ \midrule
-Store and ticket & Name, contact, receipt footer, logo, light or dark theme, business type (store or restaurant), blind cash count and which sections are shown. \\
-Printer & Receipt printer, paper width (58 or 80~mm) and cash drawer. \\
-Payments & CLABE (Mexican bank account number), holder, bank and CoDi QR code for transfers. \\
+Store and ticket & Name, contact, receipt footer, logo, light or dark theme, business type (store or restaurant), blind cash count, digital menu, bar order and which sections are shown. \\
+Printer & A printer for each use, paper width (58 or 80~mm) and cash drawer. \\
+Payments & CLABE (Mexican bank account number), holder, bank and CoDi QR code for transfers, and the business copy. \\
 Return policy & Days to accept returns without a defect, and Telegram alerts. \\
 Language & Spanish, English, Portuguese, French or Chinese. Applied when you reopen OpenPOS. \\
 Telegram & Alerts on the administrator's phone. \\
 Phone scanner & QR code to connect the Android app. \\
-System & Automatic start and shortcuts. \\
-Refresh & Find and install a new version. \\ \bottomrule
+System & Automatic start, shortcuts and backup folder. \\
+Update & Find and install a new version. \\
+Help & This guide, without internet. \\ \bottomrule
 \end{tabularx}
 
-\subsection{Printer and cash drawer}
+\subsection{Printers and cash drawer}
 \pantalla{impresora}{Printer settings.}
 \begin{enumerate}
 \item In \ruta{Settings\y Printer}, choose the printer and the paper width. With a printer chosen, receipts print directly; if you leave \textbf{Ask every time}, you see a preview first.
+\item If you have more printers, choose the one for each use there: \textbf{bar} for what gets prepared, \textbf{kitchen} in a restaurant, and \textbf{labels and QR cards}. Each computer keeps its own.
 \item If your drawer is plugged into the thermal printer, check \textbf{Open the cash drawer on cash payments} and press \boton{Test drawer}.
 \end{enumerate}
 \begin{ojo}
@@ -129,6 +131,12 @@ Do not share the token: whoever has it can use your bot. It is stored in each co
 \item Press \boton{Create product}.
 \end{enumerate}
 To change a product, select it in the table, edit it and press \boton{Save changes}. If you no longer sell it, use \boton{Disable}: it disappears from sales but keeps its history.
+
+\subsection{Delete several products}
+Check several in the table with \tecla{Shift}+click or \tecla{Ctrl}+click and press \boton{Delete checked} or \tecla{Del}. A normal click checks only that product and \tecla{Esc} clears the checks. Products with history are not deleted: OpenPOS offers to disable them.
+
+\subsection{Stock in and out}
+With \boton{Stock in} and \boton{Stock out} you record what comes in or goes out without a sale. \boton{Stock history} shows who did it, when and why.
 
 \subsection{More options}
 \begin{itemize}
@@ -166,6 +174,11 @@ During the day use \boton{Record cash in} when you add money that does not come 
 \begin{nota}
 To add several pieces at once, type \texttt{3*} and scan the product. Or click it while holding \tecla{Shift}: OpenPOS asks for the quantity before adding it.
 \end{nota}
+\begin{itemize}
+\item \textbf{Put a ticket on hold:} \tecla{F5} starts another one and \tecla{Ctrl}+\tecla{Tab} moves between them.
+\item \textbf{Reprint:} \tecla{F9} finds a sale already charged and prints its receipt or bar order again.
+\item \textbf{Filter:} the funnel shows one category, or only what is low or out of stock.
+\end{itemize}
 
 \subsection{Payment methods}
 \pantalla[.36\linewidth]{cobrar}{Payment window, with the mixed payment open.}
@@ -178,6 +191,8 @@ Transfer / QR & \tecla{Q} & Shows your CLABE and your CoDi QR code. Confirm in y
 Vouchers & \tecla{V} & Enter how much they add up to. Vouchers give no change. \\
 Mixed & \tecla{M} & Check each method and its amount. The rest is cash. \\ \bottomrule
 \end{tabularx}
+
+If it is not only cash, a short copy for the business can print after the receipt. Turn it on or off in \ruta{Settings\y Payments}.
 
 \subsection{Orders and quotes}
 \pantalla{pedidos}{Orders section: the list above and what the customer ordered below.}
@@ -198,6 +213,8 @@ To charge it later, find it in \ruta{Orders} and press \boton{Charge in Sales}. 
 \item \textbf{Store policy:} the days you set in \ruta{Settings}. With 0, only defects are accepted.
 \end{itemize}
 OpenPOS bases these periods on Mexican law. If you are in another country, check your own rules.
+
+\textbf{If everything comes back}, look up the sale and press \boton{Cancel the whole receipt}: every product is checked. Choose the reason and register it; the updated receipt prints.
 
 If the product was part of a promotion such as 2-for-1, the whole promotion is returned. This section does not appear in restaurant mode.
 
@@ -226,6 +243,32 @@ Save their name, phone, email, tax ID and a fixed discount that is applied when 
 \item \textbf{Grocery vouchers:} they print with a single-use code and are scanned in Sales as if they were a product.
 \end{itemize}
 
+\section{Digital menu and bar order}\label{menudigital}
+These are for store mode, for example a coffee shop. Both are set up in \ruta{Settings\y Store and ticket}.
+
+\subsection{Digital menu}
+Your customers see products, photos and prices on their phone. It is only to browse: they order at the counter.
+\pantalla{menudigital}{Digital menu, in Store and ticket.}
+\begin{enumerate}
+\item Check \textbf{Turn on digital menu} and uncheck the categories you do not want to show.
+\item Enter the customer wifi and its password, or press \boton{Use my current network}.
+\item Press \boton{Open the ports in the firewall}. It may ask for the computer's password.
+\item Press \boton{Print menu QR code} and put the sheet where customers can see it.
+\end{enumerate}
+The computer must be on, with OpenPOS open.
+\begin{ojo}
+Anyone who scans the QR code joins the network you entered. If you use a guest network, first check that the menu opens from a phone: some do not let phones reach the computer.
+\end{ojo}
+
+\subsection{Bar order}
+It is a separate slip, with the sale number, for whoever prepares the order.
+\begin{enumerate}
+\item In \textbf{Bar order}, check the categories that are prepared, such as Drinks.
+\item If you have a printer at the bar, choose it in \ruta{Settings\y Printer}.
+\item In Sales, \tecla{F10} lets you add the customer's name and notes, such as ``almond milk''. It is optional.
+\item The slip prints when you charge. If no printer is chosen, you see a preview first.
+\end{enumerate}
+
 \section{Users and permissions}
 In \ruta{Users}, enter the user name, full name, password and role, and press \boton{Create user}. Everyone should sign in with their own: that way you know who made each sale and each cash count.
 \pantalla{usuarios}{Users section.}
@@ -240,8 +283,9 @@ Role names are saved in Spanish and you can rename them there: \emph{Vendedor} i
 \toprule
 \textbf{Action} & \textbf{Cashier} & \textbf{Manager} & \textbf{Administrator} \\ \midrule
 Sell, open the register and record cash in & \si & \si & \si \\
+See this guide in \ruta{Settings\y Help} & \si & \si & \si \\
 Give discounts or remove products from the ticket & Authorization & \si & \si \\
-Returns, cash out and cash count & Authorization & \si & \si \\
+Reprint, returns, cash out and cash count & Authorization & \si & \si \\
 Authorize other users & \no & \si & \si \\
 Products, customers and promotions & \no & \si & \si \\
 Create cashiers & \no & \si & \si \\
@@ -285,6 +329,7 @@ Green & Asks for the bill. \\ \bottomrule
 \begin{minipage}[t]{.64\linewidth}\vspace{0pt}
 \begin{enumerate}
 \item In \ruta{Settings\y Store and ticket}, enter the name and password of the customer wifi. There you also choose the menu design and the games.
+\item Press \boton{Open the ports in the firewall}, so phones can reach the menu.
 \item In \ruta{Tables}, press \boton{Print table QR codes} and put each sheet on its table.
 \item Customers connect to that wifi, scan the code and see the menu in their browser, with nothing to install. They can order, call the waiter and ask for the bill.
 \item The waiter confirms the order on their phone. Until then it is not charged.
@@ -337,7 +382,11 @@ To take what you already had to the central database, use \boton{Migrate data fr
 
 \section{Backups and updates}
 \subsection{Back up your data}
-Your data is not in the cloud: if the computer breaks, you can only recover it from a copy. Make one every week:
+Your data is not in the cloud: if the computer breaks, you can only recover it from a copy.
+
+Each cash count saves one, and the 30 most recent are kept. In \ruta{Settings\y System\y Backups}, press \boton{Choose folder\ldots} and choose a USB drive or a network folder.
+
+You can also copy everything by hand:
 \begin{enumerate}
 \item Close OpenPOS.
 \item Copy the whole data folder to a USB drive or another disk:
@@ -347,12 +396,12 @@ Your data is not in the cloud: if the computer breaks, you can only recover it f
 \end{itemize}
 \end{enumerate}
 \begin{ojo}
-Automatic backups are only made when updating, and they stay on the same computer. They do not replace your copy. If you use a central database, back up PostgreSQL on the server too.
+If you do not choose another folder, backups stay on the same computer and are lost with it. They include customer and user data: keep them somewhere safe. If you use a central database, back up PostgreSQL on the server too.
 \end{ojo}
 
 \subsection{Update OpenPOS}
-\pantalla{actualizar}{Settings, in the Refresh part.}
-As administrator, charge or empty the open ticket, go to \ruta{Settings\y Refresh} and press \boton{Check for and apply update}. You need internet. OpenPOS backs up your data, downloads the new version and offers to restart.
+\pantalla{actualizar}{Settings, in the Update part.}
+As administrator, charge or empty the open ticket, go to \ruta{Settings\y Update} and press \boton{Check for and apply update}. You need internet. OpenPOS backs up your data, downloads the new version and offers to restart.
 
 Updating, reinstalling or uninstalling the program does not delete your data.
 
@@ -369,12 +418,19 @@ The most used ones are written on the ticket buttons.
 \tecla{$\uparrow$} \tecla{$\downarrow$} & Sales & Chooses the ticket line \\
 \tecla{F4} & Sales & Changes the quantity \\
 \tecla{Del} & Sales & Removes the chosen line \\
+\tecla{F5} & Sales & Puts the ticket on hold and starts another \\
+\tecla{Ctrl}+\tecla{Tab} & Sales & Moves between tickets \\
 \tecla{F6} & Sales & Line discount \\
 \tecla{F7} & Sales & Chooses the customer \\
 \tecla{F8} & Sales & Creates an order or quote \\
+\tecla{F9} & Sales & Reprints a receipt or its bar order \\
+\tecla{F10} & Sales & Name and notes for the bar order \\
 \tecla{F12} & Sales & Charges \\
 \tecla{Esc} & Sales & Clears the search \\
-\tecla{Ctrl}+\tecla{Enter} & Returns & Registers the return \\ \bottomrule
+\tecla{Ctrl}+\tecla{Enter} & Returns & Registers the return \\
+\tecla{Shift} or \tecla{Ctrl}+click & Products & Checks several products \\
+\tecla{Del} & Products & Deletes the checked ones \\
+\tecla{Esc} & Products & Clears the checks \\ \bottomrule
 \end{tabularx}
 
 \section{Common problems}
@@ -388,6 +444,8 @@ It asks for authorization & Your role needs a manager or administrator to approv
 The receipt does not print & Check that the printer is on and chosen in \ruta{Settings\y Printer}. \\
 The drawer does not open & It must be plugged into the thermal printer. Press \boton{Test drawer}. It only opens for cash payments. \\
 The phone does not connect & Use the same wifi on both, sign in on the computer and scan the QR code again. \\
+The digital menu does not open & The phone must be on the customer wifi, and the computer on the same network with OpenPOS open. Press \boton{Open the ports in the firewall}. \\
+The bar order does not print & It prints when you charge. Check that the category is marked in \ruta{Settings\y Store and ticket}. \\
 I cannot do the cash count & If it says there are sales left to upload, wait for the connection to the central database to return. \\
 A section is missing & Your role does not have permission, or the administrator hid it in \ruta{Settings\y Store and ticket}. \\
 Telegram alerts do not arrive & Send your bot a message, check the token and the Chat ID, and press \boton{Send test message}. \\ \bottomrule

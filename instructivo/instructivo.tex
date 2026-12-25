@@ -47,7 +47,7 @@ Todo está en la barra de arriba: toca una sección para abrirla.
 \end{itemize}
 El lector de código de barras, la impresora de tickets y el cajón de dinero son opcionales.
 
-\pantalla[.72\linewidth]{descargas}{Página de descargas: elige el archivo de tu sistema.}
+\pantalla[.72\linewidth]{descargas}{Página de descargas: elige el archivo de tu sistema. El número cambia con cada versión.}
 \subsection{En Windows}
 \begin{enumerate}
 \item Entra a \url{https://github.com/Josyrus/OpenPOS/releases/latest} y descarga \texttt{OpenPOS-setup.exe}.
@@ -82,21 +82,23 @@ Entra a \ruta{Configuración}. Los cambios se guardan solos.
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.6cm}X@{}}
 \toprule
 Sección & Qué se configura \\ \midrule
-Tienda y ticket & Nombre, contacto, texto al pie del ticket, logo, tema claro u oscuro, tipo de negocio (tienda o restaurante), corte a ciegas y qué secciones se muestran. \\
-Impresora & Impresora del ticket, ancho del papel (58 u 80~mm) y cajón de dinero. \\
-Pagos & CLABE, titular, banco y código QR de CoDi para cobrar por transferencia. \\
+Tienda y ticket & Nombre, contacto, texto al pie del ticket, logo, tema claro u oscuro, tipo de negocio (tienda o restaurante), corte a ciegas, menú digital, comanda de barra y qué secciones se muestran. \\
+Impresora & Una impresora para cada uso, ancho del papel (58 u 80~mm) y cajón de dinero. \\
+Pagos & CLABE, titular, banco y código QR de CoDi para cobrar por transferencia, y copia para el negocio. \\
 Política de devoluciones & Días para aceptar devoluciones sin falla y avisos por Telegram. \\
 Idioma & Español, inglés, portugués, francés o chino. Se aplica al volver a abrir OpenPOS. \\
 Telegram & Avisos al teléfono del administrador. \\
 Escáner de teléfono & Código QR para conectar la app de Android. \\
-Sistema & Inicio automático y accesos directos. \\
-Actualizar & Buscar e instalar una versión nueva. \\ \bottomrule
+Sistema & Inicio automático, accesos directos y carpeta de los respaldos. \\
+Actualizar & Buscar e instalar una versión nueva. \\
+Ayuda & Este instructivo, sin internet. \\ \bottomrule
 \end{tabularx}
 
-\subsection{Impresora y cajón de dinero}
+\subsection{Impresoras y cajón de dinero}
 \pantalla{impresora}{Configuración de la impresora.}
 \begin{enumerate}
 \item En \ruta{Configuración\y Impresora}, elige la impresora y el ancho del papel. Con una impresora elegida, los tickets salen directo; si dejas \textbf{Preguntar cada vez}, verás antes una vista previa.
+\item Si tienes más impresoras, elige ahí mismo la de cada uso: \textbf{barra} para lo que se prepara, \textbf{cocina} en un restaurante, y \textbf{etiquetas y tarjetas con QR}. Cada computadora guarda las suyas.
 \item Si tu cajón va conectado a la impresora térmica, marca \textbf{Abrir el cajón de dinero al cobrar en efectivo} y presiona \boton{Probar cajón}.
 \end{enumerate}
 \begin{ojo}
@@ -125,6 +127,12 @@ No compartas el token: quien lo tenga puede usar tu bot. Se guarda en el llavero
 \item Presiona \boton{Crear producto}.
 \end{enumerate}
 Para cambiar un producto, selecciónalo en la tabla, edítalo y presiona \boton{Guardar cambios}. Si ya no lo vendes, usa \boton{Desactivar}: deja de aparecer en ventas, pero conserva su historial.
+
+\subsection{Eliminar varios productos}
+Marca varios en la tabla con \tecla{Shift}+clic o \tecla{Ctrl}+clic y presiona \boton{Eliminar marcados} o \tecla{Supr}. Un clic normal marca solo ese producto y \tecla{Esc} quita las marcas. Los que tienen historial no se eliminan: OpenPOS ofrece desactivarlos.
+
+\subsection{Entradas y salidas de inventario}
+Con \boton{Entrada de inventario} y \boton{Salida de inventario} registras lo que entra o sale sin ser una venta. \boton{Historial de inventario} dice quién lo hizo, cuándo y por qué.
 
 \subsection{Más opciones}
 \begin{itemize}
@@ -162,6 +170,11 @@ Durante el día usa \boton{Registrar entrada} cuando metas dinero que no viene d
 \begin{nota}
 Para agregar varias piezas de una vez, escribe \texttt{3*} y escanea el producto. O haz clic en él con \tecla{Shift} presionado: OpenPOS te pregunta la cantidad antes de agregarlo.
 \end{nota}
+\begin{itemize}
+\item \textbf{Dejar un ticket en espera:} con \tecla{F5} empiezas otro y con \tecla{Ctrl}+\tecla{Tab} pasas de uno a otro.
+\item \textbf{Reimprimir:} con \tecla{F9} buscas una venta ya cobrada e imprimes otra vez su ticket o su comanda.
+\item \textbf{Filtrar:} el embudo muestra una categoría, o solo lo agotado o por acabarse.
+\end{itemize}
 
 \subsection{Formas de pago}
 \pantalla[.36\linewidth]{cobrar}{Ventana de cobro, con el pago mixto abierto.}
@@ -174,6 +187,8 @@ Transferencia / QR & \tecla{Q} & Muestra tu CLABE y tu QR de CoDi. Confirma en t
 Vales & \tecla{V} & Escribe cuánto suman. Los vales no dan cambio. \\
 Mixto & \tecla{M} & Marca cada medio y su monto. El resto es efectivo. \\ \bottomrule
 \end{tabularx}
+
+Si no es solo efectivo, después del ticket puede salir una copia corta para el negocio. Se activa o se apaga en \ruta{Configuración\y Pagos}.
 
 \subsection{Pedidos y cotizaciones}
 \pantalla{pedidos}{Sección Pedidos: arriba la lista y abajo lo que pidió el cliente.}
@@ -193,6 +208,8 @@ Para cobrarlo después, búscalo en \ruta{Pedidos} y presiona \boton{Cobrar en V
 \item \textbf{Por falla del producto:} hasta 60 días naturales desde la venta, o los de su garantía.
 \item \textbf{Por política de la tienda:} los días que definas en \ruta{Configuración}. Con 0, solo se aceptan por falla.
 \end{itemize}
+\textbf{Si devuelve todo}, busca la venta y presiona \boton{Cancelar el ticket completo}: se marcan todos los productos. Elige el motivo y regístralo; se imprime el ticket actualizado.
+
 Si el producto entró en una promoción como 2x1, se devuelve la promoción completa. Esta sección no aparece en modo restaurante.
 
 \section{Corte de caja}\label{corte}
@@ -220,6 +237,32 @@ Guarda su nombre, teléfono, correo, RFC y un descuento fijo que se aplica al el
 \item \textbf{Vales de despensa:} se imprimen con un código de un solo uso y se escanean en Ventas como si fueran un producto.
 \end{itemize}
 
+\section{Menú digital y comanda de barra}\label{menudigital}
+Son para el modo tienda, por ejemplo una cafetería. Los dos se configuran en \ruta{Configuración\y Tienda y ticket}.
+
+\subsection{Menú digital}
+Tus clientes ven productos, fotos y precios en su teléfono. Es solo para consultar: piden en el mostrador.
+\pantalla{menudigital}{Menú digital, en Tienda y ticket.}
+\begin{enumerate}
+\item Marca \textbf{Activar menú digital} y quita las categorías que no quieras mostrar.
+\item Escribe el wifi de clientes y su contraseña, o presiona \boton{Usar mi red actual}.
+\item Presiona \boton{Abrir los puertos en el firewall}. Puede pedir la contraseña de la computadora.
+\item Presiona \boton{Imprimir QR del menú} y pon la hoja a la vista.
+\end{enumerate}
+La computadora debe estar encendida y con OpenPOS abierto.
+\begin{ojo}
+Quien escanee el QR entra a la red que escribiste. Si usas una red de invitados, prueba antes que el menú abra desde un teléfono: algunas no dejan llegar a la computadora.
+\end{ojo}
+
+\subsection{Comanda de barra}
+Es un papel aparte, con el número de venta, para quien prepara.
+\begin{enumerate}
+\item En \textbf{Comanda de barra}, marca las categorías que se preparan, como Bebidas.
+\item Si tienes una impresora en la barra, elígela en \ruta{Configuración\y Impresora}.
+\item En Ventas, con \tecla{F10} puedes poner el nombre del cliente y notas, como «leche de almendra». Es opcional.
+\item La comanda se imprime al cobrar. Si no hay impresora elegida, primero verás una vista previa.
+\end{enumerate}
+
 \section{Usuarios y permisos}
 En \ruta{Usuarios}, escribe el usuario, el nombre, la contraseña y el rol, y presiona \boton{Crear usuario}. Cada persona debe entrar con el suyo: así sabes quién hizo cada venta y cada corte.
 \pantalla{usuarios}{Sección Usuarios.}
@@ -232,8 +275,9 @@ Estos son los permisos iniciales de una tienda. El administrador puede cambiarlo
 \toprule
 \textbf{Acción} & \textbf{Vendedor} & \textbf{Gerente} & \textbf{Administrador} \\ \midrule
 Vender, abrir caja y registrar entradas & \si & \si & \si \\
+Ver este instructivo en \ruta{Configuración\y Ayuda} & \si & \si & \si \\
 Dar descuentos o quitar productos del ticket & Autorización & \si & \si \\
-Devoluciones, salidas de dinero y corte & Autorización & \si & \si \\
+Reimprimir, devoluciones, salidas de dinero y corte & Autorización & \si & \si \\
 Autorizar a otros usuarios & \no & \si & \si \\
 Productos, clientes y promociones & \no & \si & \si \\
 Crear vendedores & \no & \si & \si \\
@@ -277,6 +321,7 @@ Con \boton{Juntar mesa\ldots} se unen las cuentas de dos mesas.
 \begin{minipage}[t]{.64\linewidth}\vspace{0pt}
 \begin{enumerate}
 \item En \ruta{Configuración\y Tienda y ticket}, escribe el nombre y la contraseña del wifi de clientes. Ahí mismo eliges el diseño del menú y los juegos.
+\item Presiona \boton{Abrir los puertos en el firewall}, para que los teléfonos lleguen al menú.
 \item En \ruta{Mesas}, presiona \boton{Imprimir QR de mesas} y pon cada hoja en su mesa.
 \item El cliente se conecta a ese wifi, escanea el QR y ve el menú en su navegador, sin instalar nada. Puede pedir, llamar al mesero y pedir la cuenta.
 \item El mesero confirma el pedido en su teléfono. Hasta entonces no se cobra.
@@ -329,7 +374,11 @@ Para llevar a la central lo que ya tenías, usa \boton{Migrar datos de esta comp
 
 \section{Respaldos y actualizaciones}
 \subsection{Respaldar tus datos}
-Tus datos no están en la nube: si la computadora se descompone, solo los recuperas con una copia. Haz una cada semana:
+Tus datos no están en la nube: si la computadora se descompone, solo los recuperas con una copia.
+
+Cada corte de caja guarda una, y se conservan las 30 más recientes. En \ruta{Configuración\y Sistema\y Respaldos}, presiona \boton{Elegir carpeta\ldots} y elige una memoria USB o una carpeta de red.
+
+También puedes copiar todo a mano:
 \begin{enumerate}
 \item Cierra OpenPOS.
 \item Copia la carpeta completa de datos a una memoria USB u otro disco:
@@ -339,7 +388,7 @@ Tus datos no están en la nube: si la computadora se descompone, solo los recupe
 \end{itemize}
 \end{enumerate}
 \begin{ojo}
-Los respaldos automáticos solo se hacen al actualizar y se quedan en la misma computadora. No sustituyen tu copia. Si usas una base central, respalda también PostgreSQL en el servidor.
+Si no eliges otra carpeta, los respaldos se quedan en la misma computadora y se pierden con ella. Incluyen datos de clientes y usuarios: guárdalos en un lugar seguro. Si usas una base central, respalda también PostgreSQL en el servidor.
 \end{ojo}
 
 \subsection{Actualizar OpenPOS}
@@ -361,12 +410,19 @@ Los más usados están escritos en los botones del ticket.
 \tecla{$\uparrow$} \tecla{$\downarrow$} & Ventas & Elige la línea del ticket \\
 \tecla{F4} & Ventas & Cambia la cantidad \\
 \tecla{Supr} & Ventas & Quita la línea elegida \\
+\tecla{F5} & Ventas & Deja el ticket en espera y empieza otro \\
+\tecla{Ctrl}+\tecla{Tab} & Ventas & Pasa de un ticket a otro \\
 \tecla{F6} & Ventas & Descuento de la línea \\
 \tecla{F7} & Ventas & Elige al cliente \\
 \tecla{F8} & Ventas & Crea un pedido o cotización \\
+\tecla{F9} & Ventas & Reimprime un ticket o su comanda \\
+\tecla{F10} & Ventas & Nombre y notas de la comanda de barra \\
 \tecla{F12} & Ventas & Cobra \\
 \tecla{Esc} & Ventas & Borra la búsqueda \\
-\tecla{Ctrl}+\tecla{Enter} & Devoluciones & Registra la devolución \\ \bottomrule
+\tecla{Ctrl}+\tecla{Enter} & Devoluciones & Registra la devolución \\
+\tecla{Shift} o \tecla{Ctrl}+clic & Productos & Marca varios productos \\
+\tecla{Supr} & Productos & Elimina los marcados \\
+\tecla{Esc} & Productos & Quita las marcas \\ \bottomrule
 \end{tabularx}
 
 \section{Problemas comunes}
@@ -380,6 +436,8 @@ Me pide autorización & Tu rol necesita que un gerente o administrador apruebe e
 El ticket no se imprime & Revisa que la impresora esté encendida y elegida en \ruta{Configuración\y Impresora}. \\
 El cajón no abre & Debe ir conectado a la impresora térmica. Presiona \boton{Probar cajón}. Se abre únicamente al cobrar en efectivo. \\
 El teléfono no se conecta & Usa el mismo wifi en ambos, abre tu sesión en la computadora y escanea de nuevo el QR. \\
+El menú digital no abre & El teléfono debe estar en el wifi de clientes, y la computadora en la misma red con OpenPOS abierto. Presiona \boton{Abrir los puertos en el firewall}. \\
+No sale la comanda de barra & Se imprime al cobrar. Revisa que la categoría esté marcada en \ruta{Configuración\y Tienda y ticket}. \\
 No me deja hacer el corte & Si dice que faltan ventas por subir, espera a que vuelva la conexión con la base central. \\
 Falta una sección & Tu rol no tiene permiso o el administrador la ocultó en \ruta{Configuración\y Tienda y ticket}. \\
 No llega el aviso de Telegram & Envía un mensaje a tu bot, revisa el token y el Chat ID, y presiona \boton{Enviar mensaje de prueba}. \\ \bottomrule
